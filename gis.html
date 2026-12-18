@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS Analyst · My Career</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(1140px,91%);background:radial-gradient(ellipse at 70% 22%,#114566,transparent 65%),#06172a;color:#fffaf0;font:17px/1.6 system-ui,sans-serif;min-height:100vh}
+nav,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #ffffff36}
+a,small,em{color:#ffdda0}
+small{letter-spacing:.16em;font-size:12px;font-weight:bold}
+main{display:grid;grid-template-columns:4fr 5fr;gap:6%;align-items:center;padding:6vh 0}
+h1,h2{font:normal clamp(54px,6.6vw,95px)/1 Georgia,serif;letter-spacing:-.04em;margin:16px 0}
+h2{font-size:clamp(28px,3vw,42px)}
+p{color:#d8eaf5}
+figure{margin:0}
+svg{display:block;width:100%;border-radius:14px;border:1px solid #ffffff50;background:#143956}
+button,.launch{font:inherit;font-weight:600;cursor:pointer;border:1px solid #ffffff60;color:white;border-radius:30px;background:transparent;padding:9px 18px;display:inline-block;text-decoration:none}
+button[aria-pressed=true],.launch{color:#06172a;background:#ffdda0}
+button:hover,.launch:hover{border-color:white;box-shadow:0 0 20px #ffdda044}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+figcaption{min-height:5em;font-size:16px}
+#scene{transform-origin:70% 50%}
+@media(prefers-reduced-motion:no-preference){
+#scene{animation:arrive .65s ease-out}
+@keyframes arrive{from{opacity:0;transform:scale(1.13)}}
+.opening #scene{animation:zoom .52s ease-in-out}
+@keyframes zoom{50%{transform:scale(1.55)}}
+#route{stroke-dasharray:1;animation:draw .75s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}}
+}
+footer{border-top:1px solid #ffffff36;border-bottom:none;gap:20px;font-size:15px}
+@media(max-width:850px){main{display:block}figure{margin-top:42px}footer{flex-wrap:wrap}nav small{letter-spacing:.06em}}
+</style>
+<nav><a href="./">← My Career</a><small>02 / MY FUTURE</small></nav>
+<main>
+<article>
+<small>THE JOB I WANT</small>
+<h1><em>GIS</em> Analyst</h1>
+<p>I want to combine my interest in geography with my coding skills. I’d love to use maps to answer questions about Dublin, like which neighbourhoods need better access to green space.</p>
+<h2>What does the job involve?</h2>
+<p>A GIS analyst uses a geographic information system (GIS) to compare data about places. They check addresses and coordinates, combine map layers and explain patterns to people making decisions.</p>
+<p>For a park project, I’d use QGIS or ArcGIS to map homes and paths, then check walking distances. I’d use Python to update the analysis when new data arrives.</p>
+<a class="launch" href="https://www.arcgis.com/apps/mapviewer/index.html?center=-6.2603,53.3498&amp;level=12">Explore Dublin in ArcGIS ↗</a>
+</article>
+<figure>
+<small>TRY GIS · FICTIONAL MAP</small>
+<h2>Where should a park go?</h2>
+<p>Compare two sites. Each dot represents ten homes.</p>
+<svg viewBox="0 0 540 310" role="img" aria-label="Two possible park sites separated by a river. Show the homes and walking route to compare access.">
+<defs>
+<pattern id="blocks" width="65" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+<rect width="61" height="44" rx="4" fill="#204666" stroke="#52809a"/>
+<path d="M30 0V44M0 22H60" stroke="#355e79"/>
+</pattern>
+</defs>
+<g id="scene">
+<rect width="540" height="310" fill="url(#blocks)"/>
+<path d="M166 -20C400 120 96 162 300 340" fill="none" stroke="#36a6c9" stroke-width="36"/>
+<path d="M-5 245L550 83M130 -5L210 320M340 -5L430 320" stroke="#92adc0" stroke-width="7"/>
+<g fill="#72dfb3" stroke="#ceffe6" stroke-width="2">
+<rect x="83" y="91" width="54" height="46" rx="9" transform="rotate(-16 110 114)"/>
+<rect x="378" y="130" width="54" height="46" rx="9" transform="rotate(-16 405 153)"/>
+</g>
+<g font-family="system-ui" text-anchor="middle" font-weight="bold" font-size="24" fill="#06253b">
+<text x="110" y="122">A</text><text x="405" y="161">B</text><text x="504" y="38" fill="white">↑ N</text>
+</g>
+<g id="homes" fill="#ffda91" stroke="#06172a" stroke-width="2"></g>
+<path id="route" display="none" pathLength="1" d="M354 46L378 133L398 127L405 153" fill="none" stroke="white" stroke-linecap="round" stroke-width="6"/>
+</g></svg>
+<div class="controls"><button aria-pressed="false">1 · Homes</button><button aria-pressed="false">2 · Walking route</button></div>
+<figcaption aria-live="polite">Start with Homes to see which side of the river has more households.</figcaption>
+</figure>
+</main>
+<footer><a href="./">← My PwC Journey</a><a href="https://www.esri.com/en-us/what-is-gis/overview">Learn about GIS at Esri ↗</a></footer>
+<script>
+const [homes,walk]=document.querySelectorAll('button')
+const layer=document.querySelector('#homes')
+const route=document.querySelector('#route')
+const caption=document.querySelector('figcaption')
+const points=[[58,80],[148,154],[76,197],[354,46],[423,63],[460,83],[337,98],[317,166],[355,209],[391,239],[456,190],[478,222]]
+function update(show,trace){
+ homes.setAttribute('aria-pressed',String(show))
+ walk.setAttribute('aria-pressed',String(trace))
+ layer.replaceChildren()
+ if(show) for(const [x,y] of points){
+  const dot=document.createElementNS('http://www.w3.org/2000/svg','circle')
+  dot.setAttribute('cx',x)
+  dot.setAttribute('cy',y)
+  dot.setAttribute('r',7)
+  layer.append(dot)
+ }
+ route.setAttribute('display',trace?'inline':'none')
+ caption.textContent=trace?'The white route reaches B without crossing the river. I’d investigate B first, then check walking times from every home and whether the land is available.':show?'B has 90 homes on its side of the river. A has 30. Select Walking route to trace one trip to B.':'Start with Homes to see which side of the river has more households.'
+}
+const off=b=>b.getAttribute('aria-pressed')==='false'
+homes.onclick=()=>update(off(homes),false)
+walk.onclick=()=>update(true,off(walk))
+const link=document.querySelector('.launch')
+link.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ e.preventDefault()
+ if(document.body.classList.contains('opening'))return
+ document.body.classList.add('opening')
+ setTimeout(()=>{document.body.classList.remove('opening');location.assign(link.href)},520)
+}
+</script>
+</html>
