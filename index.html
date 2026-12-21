@@ -394,7 +394,13 @@ figure {
   @media(max-width:740px) { .topbar .portfolio-link.ep-menu { position:relative; padding:0; } .ep-menu summary { padding:8px 14px; } }
   @media print { .portfolio-link.ep-menu { display:none; } }
 </style>
-</head>
+<style>
+.gis-side-link{display:inline-block;padding:.65em 1.15em;border:1px solid currentColor;border-radius:2em;color:#ffdda0;text-decoration:none;background:#061b3240;backdrop-filter:blur(12px);max-width:100%;text-align:center;line-height:1.4}
+.gis-side-link:hover{background:#ffffff20}
+@media(min-width:951px) and (min-aspect-ratio: 4/5){.gis-side-link{position:absolute;left:2%;top:39%;transform:translateY(-50%);width: min(25%,320px)}}
+@media(max-width:950px), (max-aspect-ratio:4/5){.gis-side-link{margin:0 auto 24px}}
+@media print{.gis-side-link{position:static;transform:none}}
+</style></head>
 <body>
   <canvas id="water" aria-hidden="true"></canvas>
   <details class="portfolio-link ep-menu" id="ep-menu">
@@ -416,12 +422,13 @@ figure {
       <h1><em>My</em> Career</h1>
     </header>
     <section aria-labelledby="journey">
+      <a class="gis-side-link" href="gis.html">My future as a GIS analyst →</a>
       <article>
         <h2 id="journey">My PwC Journey</h2>
         <p>My visit to PwC was a valuable and inspiring experience. During the programme, I had the opportunity to explore a professional working environment, learn about different business roles and experience the responsibilities of a Hiring Manager.</p>
         <p>This experience helped me develop my communication, teamwork and decision-making skills while gaining a deeper understanding of the business world. It also encouraged me to explore future career opportunities and connect classroom learning with real-world experience.</p>
         <p>It was a meaningful step in my personal and professional development.</p>
-        <a href="gis.html" style="display:inline-block;margin-top:1em;padding:.6em 1.2em;border:1px solid currentColor;border-radius:2em;color:#ffdda0;text-decoration:none">My future as a GIS analyst →</a>
+        
       </article>
       <figure>
         <button id="choose" type="button" aria-label="Choose the original group photo and save an offline copy of this page" title="选择合照原图并保存网页">
