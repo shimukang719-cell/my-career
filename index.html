@@ -737,7 +737,7 @@ main,main section,.topbar,footer{text-shadow:none!important}
     entries.forEach(entry => entry.target.classList.toggle('in-view', visible.includes(entry)));
   }, {threshold: 0.05});
   document.querySelectorAll('main header, main section').forEach(group => {
-    group.querySelectorAll('h1, h2, small, p, .gis-side-link').forEach(item => item.classList.add('fade-item'));
+    group.querySelectorAll('h1, h2, small, p, img, .gis-side-link').forEach(item => item.classList.add('fade-item'));
     observer.observe(group);
   });
 })();
